@@ -1,16 +1,17 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Área VIP</title>
 
 <style>
 
 body{
 margin:0;
+background:#0b0b0b;
 font-family:Arial;
-background:linear-gradient(180deg,#0b0b0b,#1a0c20);
 color:white;
 text-align:center;
 }
@@ -23,7 +24,7 @@ padding:20px;
 
 .perfil{
 position:relative;
-margin-top:25px;
+margin-top:30px;
 }
 
 .perfil img{
@@ -44,28 +45,27 @@ top:85px;
 box-shadow:0 0 10px #00ff40;
 }
 
-.localizacao{
-margin-top:8px;
-font-size:13px;
-color:#aaa;
+.estado{
+margin-top:10px;
+font-size:14px;
+color:#00ffa6;
 }
 
 .assinantes{
 margin-top:6px;
-color:#00ffa6;
 font-size:14px;
+color:#00ffa6;
 }
 
 .copy{
 margin-top:15px;
 font-size:15px;
 line-height:1.6;
-opacity:0.95;
 }
 
-button{
-width:100%;
+.previaBtn{
 margin-top:15px;
+width:100%;
 padding:14px;
 background:#ff2ed1;
 border:none;
@@ -86,12 +86,6 @@ border-radius:10px;
 margin-top:10px;
 }
 
-video{
-width:100%;
-border-radius:10px;
-margin-top:10px;
-}
-
 .planos{
 margin-top:25px;
 display:flex;
@@ -103,9 +97,8 @@ gap:12px;
 background:rgba(255,255,255,0.05);
 padding:16px;
 border-radius:12px;
-cursor:pointer;
-transition:0.3s;
 border:1px solid rgba(255,255,255,0.1);
+cursor:pointer;
 text-align:left;
 }
 
@@ -117,13 +110,11 @@ transform:scale(1.03);
 border:3px solid #ff2ed1;
 background:rgba(255,46,209,0.15);
 box-shadow:0 0 25px #ff2ed1;
-transform:scale(1.05);
 }
 
 .diamante{
 border:3px solid #00e5ff;
-box-shadow:0 0 25px #00e5ff;
-background:rgba(0,229,255,0.08);
+box-shadow:0 0 20px #00e5ff;
 }
 
 .job{
@@ -138,14 +129,8 @@ font-weight:bold;
 
 .descricao{
 font-size:13px;
+margin-top:4px;
 opacity:0.9;
-margin-top:5px;
-}
-
-.destaque{
-font-size:12px;
-color:#00e5ff;
-margin-bottom:5px;
 }
 
 .whatsapp{
@@ -162,7 +147,6 @@ cursor:not-allowed;
 background:#25D366;
 opacity:1;
 cursor:pointer;
-box-shadow:0 0 12px #25D366;
 }
 
 </style>
@@ -179,31 +163,24 @@ box-shadow:0 0 12px #25D366;
 
 <h2>Área VIP 🔥</h2>
 
-<div id="local" class="localizacao">
-🌎 Brasil
-</div>
+<p id="estado" class="estado">
+Detectando localização...
+</p>
 
 <div class="assinantes">
-👥 +2.347 assinantes na área privada
+👥 +2.347 assinantes
 </div>
 
 <p class="copy">
-Você encontrou um conteúdo que não aparece em redes sociais.
-
-Aqui ficam fotos privadas, vídeos completos e conteúdos que só quem entra na área VIP consegue ver.
-
-Mais de <b>2 mil pessoas</b> já liberaram acesso.
+Conteúdos privados que não aparecem em redes sociais.  
+Fotos, vídeos e materiais exclusivos liberados apenas para quem entra na área VIP.
 </p>
 
-<button onclick="abrirPrevia()">
+<button class="previaBtn" onclick="abrirPrevia()">
 Ver prévias 🔥
 </button>
 
 <div class="previa" id="previa">
-
-<video controls>
-<source src="previa.mp4" type="video/mp4">
-</video>
 
 <img src="foto1.jpg">
 <img src="foto2.jpg">
@@ -215,12 +192,12 @@ Ver prévias 🔥
 
 <div class="plano" onclick="selecionarPlano(this,'Bronze')">
 <div class="titulo">🥉 Bronze — R$7,99</div>
-<div class="descricao">Fotos e vídeos simples exclusivos.</div>
+<div class="descricao">Fotos e vídeos simples.</div>
 </div>
 
 <div class="plano" onclick="selecionarPlano(this,'Prata')">
 <div class="titulo">🥈 Prata — R$15,99</div>
-<div class="descricao">Fotos, vídeos completos e áudios.</div>
+<div class="descricao">Fotos, vídeos e áudios.</div>
 </div>
 
 <div class="plano" onclick="selecionarPlano(this,'Ouro')">
@@ -229,15 +206,8 @@ Ver prévias 🔥
 </div>
 
 <div class="plano diamante" onclick="selecionarPlano(this,'Diamante')">
-
-<div class="destaque">🔥 PLANO MAIS ESCOLHIDO</div>
-
 <div class="titulo">💎 Diamante — R$39,99</div>
-
-<div class="descricao">
-Acesso completo liberado + conteúdos personalizados.
-</div>
-
+<div class="descricao">Plano mais escolhido com acesso completo.</div>
 </div>
 
 <div class="plano job" onclick="selecionarPlano(this,'Job')">
@@ -254,6 +224,16 @@ Escolha um plano para liberar o WhatsApp
 </div>
 
 <script>
+
+function abrirPrevia(){
+let p=document.getElementById("previa")
+
+if(p.style.display==="block"){
+p.style.display="none"
+}else{
+p.style.display="block"
+}
+}
 
 let planoEscolhido=""
 
@@ -274,53 +254,27 @@ botao.innerText="Falar no WhatsApp"
 
 botao.onclick=function(){
 
-let numero="4391725251"
+let numero="5599999999999"
 
 let mensagem="Olá, quero o plano "+planoEscolhido
 
-let url="https://wa.me/"+numero+"?text="+encodeURIComponent(mensagem)
-
-window.open(url)
+window.open("https://wa.me/"+numero+"?text="+encodeURIComponent(mensagem))
 
 }
 
 }
-
-function abrirPrevia(){
-
-let p=document.getElementById("previa")
-
-p.style.display=p.style.display==="block"?"none":"block"
-
-}
-
-document.addEventListener("click", function(event){
-
-let clicouPlano = event.target.closest(".plano")
-let botao = document.getElementById("whatsapp")
-
-if(!clicouPlano){
-
-document.querySelectorAll(".plano").forEach(p=>{
-p.classList.remove("selecionado")
-})
-
-botao.classList.remove("ativo")
-botao.innerText="Escolha um plano para liberar o WhatsApp"
-botao.onclick=null
-
-}
-
-})
 
 fetch("https://ipapi.co/json/")
-.then(res => res.json())
-.then(data => {
+.then(res=>res.json())
+.then(data=>{
 
-let estado = data.region
+let estado=data.region
 
-document.getElementById("local").innerText =
-"🌎 Brasil, " + estado
+if(estado){
+document.getElementById("estado").innerText="Brasil, "+estado
+}else{
+document.getElementById("estado").innerText="Brasil"
+}
 
 })
 
